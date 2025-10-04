@@ -1,33 +1,26 @@
-import { useToast } from "@/hooks/use-toast"
-import {
-  Toast,
-  ToastClose,
-  ToastDescription,
-  ToastProvider,
-  ToastTitle,
-  ToastViewport,
-} from "@/components/ui/toast"
+import { Toaster as Sonner } from "sonner"
 
-export function Toaster() {
-  const { toasts } = useToast()
-
+const Toaster = ({
+  ...props
+}) => {
   return (
-    <ToastProvider>
-      {toasts.map(function ({ id, title, description, action, ...props }) {
-        return (
-          <Toast key={id} {...props}>
-            <div className="grid gap-1">
-              {title && <ToastTitle>{title}</ToastTitle>}
-              {description && (
-                <ToastDescription>{description}</ToastDescription>
-              )}
-            </div>
-            {action}
-            <ToastClose />
-          </Toast>
-        );
-      })}
-      <ToastViewport />
-    </ToastProvider>
-  );
+    <Sonner
+      theme="light"
+      className="toaster group"
+      toastOptions={{
+        classNames: {
+          toast:
+            "group toast group-[.toaster]:bg-white group-[.toaster]:text-slate-950 group-[.toaster]:border-slate-200 group-[.toaster]:shadow-lg",
+          description: "group-[.toast]:text-slate-500",
+          actionButton:
+            "group-[.toast]:bg-slate-900 group-[.toast]:text-slate-50",
+          cancelButton:
+            "group-[.toast]:bg-slate-100 group-[.toast]:text-slate-500",
+        },
+      }}
+      {...props}
+    />
+  )
 }
+
+export { Toaster }
