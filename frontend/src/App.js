@@ -331,7 +331,11 @@ function App() {
             <Button 
               onClick={predictWeather}
               disabled={loading || !location.trim()}
-              className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white py-3 text-lg font-semibold shadow-lg transition-all duration-200 transform hover:scale-[1.02]"
+              className={`w-full py-3 text-lg font-semibold shadow-lg transition-all duration-200 transform hover:scale-[1.02] ${
+                loading || !location.trim() 
+                  ? 'bg-gray-400 cursor-not-allowed text-gray-300' 
+                  : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white'
+              }`}
               data-testid="predict-weather-button"
             >
               {loading ? (
