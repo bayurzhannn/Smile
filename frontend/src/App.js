@@ -49,16 +49,23 @@ function App() {
           
           // Reverse geocoding to get location name
           try {
-            const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&count=1`);
+            // Use a more reliable reverse geocoding approach
+            const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat.toFixed(6)}&lon=${lng.toFixed(6)}&addressdetails=1&accept-language=ru,en`);
             if (response.ok) {
               const data = await response.json();
-              if (data.results && data.results.length > 0) {
-                setLocation(data.results[0].name);
+              if (data && data.display_name) {
+                // Extract city/town name from display name
+                const addressParts = data.display_name.split(', ');
+                const cityName = addressParts[0] || addressParts[1] || data.display_name;
+                setLocation(cityName);
               } else {
                 setLocation(`${lat.toFixed(4)}, ${lng.toFixed(4)}`);
               }
+            } else {
+              setLocation(`${lat.toFixed(4)}, ${lng.toFixed(4)}`);
             }
           } catch (error) {
+            console.log('Reverse geocoding error:', error);
             setLocation(`${lat.toFixed(4)}, ${lng.toFixed(4)}`);
           }
         });
