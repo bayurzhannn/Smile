@@ -72,8 +72,26 @@ class HistoricalQuery(BaseModel):
 
 # Weather Logic (from uploaded main.py)
 def get_coordinates(location_name: str) -> Optional[CoordinatesData]:
-    """Получает координаты по названию места"""
+    """Получает координаты по названию места или обрабатывает координаты напрямую"""
     try:
+        # Check if input is coordinates (lat, lon format)
+        if ',' in location_name:
+            parts = location_name.split(',')
+            if len(parts) == 2:
+                try:
+                    lat = float(parts[0].strip())
+                    lon = float(parts[1].strip())
+                    # Validate coordinate ranges
+                    if -90 <= lat <= 90 and -180 <= lon <= 180:
+                        return CoordinatesData(
+                            lat=lat,
+                            lon=lon,
+                            name=f"{lat:.4f}, {lon:.4f}"
+                        )
+                except ValueError:
+                    pass  # Fall through to normal geocoding
+        
+        # Normal location name search
         url = "https://geocoding-api.open-meteo.com/v1/search"
         params = {
             'name': location_name,
